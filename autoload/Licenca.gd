@@ -50,6 +50,8 @@ var _botao : Button = null
 var _fonte_base = null
 
 
+var _trancado := false
+
 func _ready() -> void:
 	pause_mode = Node.PAUSE_MODE_PROCESS
 
@@ -58,7 +60,9 @@ func _ready() -> void:
 		return
 
 	_carregar_fonte_base()
+	_trancado = true
 	get_tree().paused = true
+	AudioServer.set_bus_mute(0, true)
 	_montar_cortina()
 
 	_carregar_embutido()
@@ -195,7 +199,21 @@ func _bloquear() -> void:
 
 # ---- Liberar / telas ---------------------------------------------------
 
+func _processo_trava() -> void:
+	# Reforco a cada frame: mesmo que algo tente despausar ou tocar som,
+	# enquanto trancado o jogo volta a congelar e continua MUDO.
+	if _trancado:
+		if not get_tree().paused:
+			get_tree().paused = true
+		if not AudioServer.is_bus_mute(0):
+			AudioServer.set_bus_mute(0, true)
+
+func _process(_delta) -> void:
+	_processo_trava()
+
 func _liberar() -> void:
+	_trancado = false
+	AudioServer.set_bus_mute(0, false)
 	if _cortina:
 		_cortina.visible = false
 	get_tree().paused = false
