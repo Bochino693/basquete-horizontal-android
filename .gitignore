@@ -10,3 +10,5 @@
 /logs/
 /sobras_de_versoes_antigas/
 tools/__pycache__/
+# chave de criptografia do ativador (NUNCA vai pro GitHub)
+tools/.chave_cripto.txt

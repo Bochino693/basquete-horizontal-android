@@ -156,3 +156,6 @@ tools/gerar_arena.py
 tools/gerar_arte.py
 tools/gerar_efeitos.py
 tools/gerar_sons.py
+autoload/Licenca.gd
+licenca_local.gd
+tools/preparar_licenca.ps1
