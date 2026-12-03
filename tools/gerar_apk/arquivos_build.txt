@@ -2,6 +2,7 @@
 .gitattributes
 .gitignore
 GERAR_APK_AGORA.bat
+GRAVAR_SERIAL.bat
 LEIA-ME-TVBOX.txt
 android/plugins/DragonUsbSerial-release.aar
 android/plugins/DragonUsbSerial.gdap
